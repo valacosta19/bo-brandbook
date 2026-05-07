@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>Buenas Ondas — Brand Guidelines 2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -896,6 +897,210 @@
     width: 100%;
     height: 1px;
     background: rgba(255,255,255,0.04);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     PRINT / PDF STYLES
+     Optimizado para impresión y exportación a PDF en A4
+     ═══════════════════════════════════════════════════════════════════════ */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    /* Forzar colores e imágenes de fondo en TODOS los navegadores */
+    *,
+    *::before,
+    *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+      box-shadow: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    html, body {
+      background: var(--negro) !important;
+      color: var(--blanco) !important;
+      width: 210mm;
+      margin: 0;
+      padding: 0;
+      overflow: visible !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-size: 11pt;
+    }
+
+    /* Cada sección principal en su propia página */
+    .cover,
+    .palette-section,
+    .logo-section,
+    section[style*="padding:100px 80px;background:#0A0A0A"],
+    section[style*="padding:100px 80px;background:#080808"],
+    section[style*="background:#0A0A0A"] {
+      page-break-before: always;
+      break-before: page;
+      page-break-inside: avoid;
+    }
+
+    /* La portada arranca en la primera página */
+    .cover {
+      page-break-before: avoid;
+      break-before: avoid;
+      min-height: 297mm;
+      height: 297mm;
+      padding: 30mm 20mm;
+      box-sizing: border-box;
+    }
+
+    /* Reducir padding en print para que entre todo */
+    section,
+    .palette-section,
+    .logo-section {
+      padding: 20mm 18mm !important;
+    }
+
+    /* Los wrappers internos */
+    section > div[style*="max-width:1100px"] {
+      max-width: 100% !important;
+    }
+
+    /* Cover: ajustes específicos */
+    .cover-logo { width: 60mm !important; }
+    .cover-headline { font-size: 56pt !important; }
+    .cover-title { font-size: 11pt !important; }
+    .cover-sub { font-size: 10pt !important; }
+    .cover-badge { font-size: 8pt !important; margin-bottom: 30mm !important; }
+
+    /* Títulos de sección */
+    .section-label { font-size: 8pt !important; }
+    .section-title { font-size: 28pt !important; margin-bottom: 14mm !important; }
+    .section-divider { margin-bottom: 14mm !important; }
+
+    /* SOBRE LA MARCA */
+    .about-block { padding: 20mm 22mm !important; margin-bottom: 8mm !important; }
+    .about-block p { font-size: 11pt !important; line-height: 1.7 !important; }
+    .pillars { gap: 6mm !important; margin-top: 12mm !important; page-break-inside: avoid; }
+    .pillar { padding: 14mm 10mm !important; page-break-inside: avoid; }
+    .pillar-number { font-size: 28pt !important; }
+    .pillar-text { font-size: 10pt !important; }
+
+    /* PALETA */
+    .palette-grid {
+      height: 100mm !important;
+      page-break-inside: avoid;
+    }
+    /* En print, todos los swatches muestran info (no hay hover) */
+    .color-swatch { flex: 1 !important; }
+    .color-swatch .swatch-name,
+    .color-swatch .swatch-hex {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .color-swatch .swatch-name { font-size: 9pt !important; }
+    .color-swatch .swatch-hex { font-size: 8pt !important; }
+
+    /* Tarjetas de color (si las hay) */
+    .color-cards { page-break-inside: avoid; }
+
+    /* TIPOGRAFÍA */
+    .type-display { font-size: 60pt !important; }
+    .type-sample { page-break-inside: avoid; }
+
+    /* LOGO SECTION — la más densa */
+    .logo-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 4mm !important;
+      margin-top: 10mm !important;
+      page-break-inside: avoid;
+    }
+
+    .logo-card {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .logo-card-preview {
+      aspect-ratio: 4/3;
+      padding: 8mm !important;
+    }
+    .logo-card-preview img { width: 70% !important; }
+    .logo-card-info { padding: 4mm 6mm 6mm !important; }
+    .logo-card-name { font-size: 11pt !important; }
+    .logo-card-use { font-size: 9pt !important; line-height: 1.5 !important; }
+    .logo-card-badge { font-size: 7pt !important; padding: 2pt 6pt !important; }
+
+    /* Forzar la próxima página para reglas y archivos */
+    .logo-rules {
+      page-break-before: always;
+      break-before: page;
+      page-break-inside: avoid;
+      gap: 6mm !important;
+      margin-top: 0 !important;
+    }
+    .logo-rule-box { padding: 12mm !important; page-break-inside: avoid; }
+    .logo-rule-box h4 { font-size: 12pt !important; }
+    .logo-rule-box li { font-size: 10pt !important; line-height: 1.6 !important; }
+
+    .logo-files {
+      page-break-before: always;
+      break-before: page;
+      page-break-inside: auto;
+      padding: 14mm !important;
+    }
+    .logo-files table { font-size: 9pt !important; }
+    .logo-files th { font-size: 7pt !important; padding: 6pt 8pt !important; }
+    .logo-files td { padding: 7pt 8pt !important; font-size: 9pt !important; }
+    .logo-files tr { page-break-inside: avoid; }
+
+    /* VOZ Y TONO */
+    .voice-grid {
+      gap: 6mm !important;
+      margin-top: 10mm !important;
+      page-break-inside: avoid;
+    }
+    .voice-do, .voice-dont { padding: 14mm !important; }
+    .voice-heading { font-size: 11pt !important; }
+    .voice-item { font-size: 10pt !important; margin-bottom: 4mm !important; }
+
+    /* FOOTER */
+    .footer-section {
+      page-break-before: always;
+      break-before: page;
+      padding: 40mm 20mm !important;
+      min-height: 120mm;
+      background: var(--magenta) !important;
+    }
+    .footer-logo { width: 30mm !important; }
+    .footer-brand { font-size: 28pt !important; }
+    .footer-ig { font-size: 11pt !important; }
+    .footer-year { font-size: 8pt !important; margin-top: 20mm !important; }
+
+    /* Eliminar separadores en print (cada sección ya tiene su salto) */
+    .page-sep { display: none !important; }
+
+    /* Asegurar que las imágenes/SVG no se deformen */
+    img, svg {
+      max-width: 100% !important;
+      height: auto !important;
+      page-break-inside: avoid;
+    }
+
+    /* Evitar enlaces subrayados o saltos raros de Outfit/Montserrat */
+    a { color: inherit !important; text-decoration: none !important; }
+
+    /* Asegurar que los gradientes y fondos pseudo-element se rendericen */
+    .cover::before,
+    .footer-section::before {
+      display: block !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
   }
 
 </style>
